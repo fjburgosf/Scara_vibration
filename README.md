@@ -35,6 +35,32 @@ A baseline, B FF, C IMU, D FF + IMU. Independent reference: 60 fps video of a 20
 | IMU on top of FF, transfer | settling to ±0.5 mm ×2.56 (worse) |
 | IMU × payload interaction | settling ×0.88 (square), ×0.67 (transfer, not interpreted: one-video-frame floor) |
 
+## The robot
+
+<table>
+  <tr>
+    <td align="center"><img src="figures/foto_robot.jpg" width="400" alt="Parallel-SCARA robot, oblique view"><br><sub>Oblique view: X-Y five-bar mechanism, Z axis and gripper</sub></td>
+    <td align="center"><img src="figures/foto_cenital.jpg" width="400" alt="Top view of the robot"><br><sub>Top view of the five-bar mechanism</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="figures/foto_frontal.jpg" width="400" alt="Front view of the robot"><br><sub>Front view</sub></td>
+    <td align="center"><img src="figures/foto_lateral.jpg" width="400" alt="Side view of the robot"><br><sub>Side view</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="figures/foto_imu.jpg" width="400" alt="BNO055 IMU on the underside of the right distal link"><br><sub>BNO055 IMU bonded in a pocket on the underside of the right distal link (seen from below)</sub></td>
+  </tr>
+</table>
+
+## Videos
+
+Front view of the robot in motion:
+
+<!-- VIDEO 1: drag videos/robot_demo_front.mp4 onto this line in the GitHub editor -->
+
+Top view of the robot in motion, with the 20 mm marker on the end-effector:
+
+<!-- VIDEO 2: drag videos/robot_top_view.mp4 onto this line in the GitHub editor -->
+
 ## Structure
 
 ```
@@ -59,7 +85,8 @@ A baseline, B FF, C IMU, D FF + IMU. Independent reference: 60 fps video of a 20
 │   ├── figuras/               ← figures 1–7 (fig0.py = Fig. 1, methodology flowchart) and graphical abstract
 │   └── video_tracking/        ← marker tracking in the .mp4 files (preliminary step, optional)
 ├── results/                   ← numerical outputs and logs (results/cache/ is not versioned)
-└── figures/                   ← figures 1–7 (PNG at 300 dpi and PDF), graphical abstract and photos of the setup
+├── figures/                   ← figures 1–7 (PNG at 300 dpi and PDF), graphical abstract and photos of the setup
+└── videos/                    ← two short videos of the robot in motion (shown above)
 ```
 
 Each run folder has `imu.csv` (IMU, EKF and Δq at 100 Hz), `telemetria.csv` (telemetry) and `info.json`
