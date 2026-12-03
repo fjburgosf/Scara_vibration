@@ -14,8 +14,14 @@ im=Image.open(os.path.join(FIGS,"foto_montaje.jpg")); im=im.crop((0,Y0,im.size[0
 ax.imshow(np.asarray(im)); ax.axis("off"); panel(ax,"a",-0.02)
 ix,iy=json.load(open(os.path.join(FIGS,"foto_montaje.json")))["imu_px"]; iy-=Y0
 ax.add_patch(Circle((ix,iy),48,fc="none",ec="black",lw=1.1,zorder=5))
-ax.annotate("BNO055 IMU\n(inside the right\ndistal link)",xy=(ix+40,iy-25),xytext=(ix+300,iy-250),fontsize=6.8,ha="center",va="center",
+ax.annotate("BNO055 IMU\n(right distal link)",xy=(ix+40,iy-25),xytext=(ix+300,iy-250),fontsize=6.8,ha="center",va="center",
             bbox=dict(boxstyle="square,pad=0.3",fc="white",ec="black",lw=0.6),arrowprops=dict(arrowstyle="-",color="black",lw=0.8,shrinkA=0,shrinkB=0),zorder=6)
+# recuadro: primer plano de la IMU en el bolsillo de la cara inferior del distal derecho (foto desde abajo)
+ins=ax.inset_axes([0.0,0.0,0.52,0.40]); c=Image.open(os.path.join(FIGS,"foto_imu.jpg")).crop((330,230,1250,780))
+ins.imshow(np.asarray(c)); ins.set_xticks([]); ins.set_yticks([])
+for s in ins.spines.values(): s.set_color("white"); s.set_linewidth(1.5)
+ins.annotate("BNO055, underside\nof the link",xy=(255,265),xytext=(470,80),fontsize=6.4,ha="center",va="center",
+             bbox=dict(boxstyle="square,pad=0.25",fc="white",ec="black",lw=0.5),arrowprops=dict(arrowstyle="->",color="black",lw=0.8,shrinkA=0,shrinkB=2))
 ax=fig.add_subplot(gs[0,1]); ax.set_aspect("equal")
 L1=L4=120; L2=L3=180; D=150
 E=np.array([75.,215.])

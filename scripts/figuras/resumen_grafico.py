@@ -44,7 +44,7 @@ if os.path.exists(foto):
     if os.path.exists(cfg):
         x, y = json.load(open(cfg, encoding="utf8"))["imu_px"]; y -= Y0
         a1.add_patch(Circle((x, y), 48, fc="none", ec="black", lw=2.0, zorder=5))
-        a1.annotate("BNO055 IMU\n(inside the right\ndistal link)", xy=(x + 40, y - 25), xytext=(x + 330, y - 230),
+        a1.annotate("BNO055 IMU\n(right distal link)", xy=(x + 40, y - 25), xytext=(x + 330, y - 230),
                     ha="center", va="center", fontsize=6.8 * F, color=INK, linespacing=1.25,
                     bbox=dict(boxstyle="square,pad=0.3", fc="white", ec="black", lw=1.0),
                     arrowprops=dict(arrowstyle="-", color="black", lw=1.4, shrinkA=0, shrinkB=0), zorder=6)
