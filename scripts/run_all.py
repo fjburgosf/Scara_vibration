@@ -10,7 +10,8 @@ PASOS = [
     ("etapa2_metricas.py", "metricas.log"),               # 3  métricas por corrida -> metricas_corrida.csv
     ("etapa3_estadistica.py", "resultados_estadistica.txt"),  # 4  modelo factorial, contrastes por bloque, Holm
     ("etapa4_robustez.py", "robustez.txt"),               # 5  FF x carga, pruebas de aleatorizacion por bloque
-] + [("figuras/fig%d.py" % k, None) for k in range(0, 7)]   # 6-12 figuras (fig0: flujo de la metodologia)
+    ("etapa5_bloques_censura.py", "bloques_censura.txt"), # 6  efecto fijo de bloque, aleatorizacion + Holm, censura a 1/60 s
+] + [("figuras/fig%d.py" % k, None) for k in range(0, 7)]   # 7-13 figuras (fig0: flujo de la metodologia)
 desde = int(sys.argv[sys.argv.index("--desde") + 1]) if "--desde" in sys.argv else 1
 for k, (script, log) in enumerate(PASOS, 1):
     if k < desde: continue

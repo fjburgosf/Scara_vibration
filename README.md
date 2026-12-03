@@ -1,14 +1,14 @@
 # Active vibration suppression in a parallel-SCARA robot with a single IMU
 
-**Active Vibration Suppression in a Parallel-SCARA Robot Using Single-IMU State Estimation and Pulse-Commanded Servomotors**
+**Single-IMU State Estimation and Reference-Level Active Damping for a Pulse-Commanded Parallel-SCARA Robot**
 
 Datos crudos, scripts de análisis, resultados, figuras y firmware del artículo sobre la supresión activa de
 vibraciones en la etapa X-Y (mecanismo de cinco barras) de un robot SCARA paralelo con servomotores integrados
 STEP/DIR, usando una sola IMU (BNO055) en el eslabón distal derecho, un EKF de 7 estados y una ley de inyección de
 amortiguamiento que corrige la referencia de pulsos.
 
-Autores del artículo: Luna Valentina Niebles Gil, Isaias Lazaro Charry y Francisco Javier Burgos Flórez
-(Universidad Nacional de Colombia, Sede La Paz).
+Autores del artículo: Luna Valentina Niebles Gil, Isaias Lazaro Charry, Roiman Armando Cardenas Rosado y Francisco
+Javier Burgos Flórez (Universidad Nacional de Colombia, Sede La Paz).
 
 *English summary: raw logs (sessions S5–S8), marker tracks, the run table (`data/runs.csv`), the exclusion log, the
 ESP32-S3 firmware and the acquisition app used in the experiments, and all analysis scripts. `python scripts/run_all.py`
@@ -30,6 +30,7 @@ A base, B FF, C IMU, D FF + IMU. Referencia independiente: video a 60 fps de un 
 | Resultado principal | Valor |
 |---|---|
 | EKF frente a video (S5, sombra) | 2,5–3,5 mm RMS (solo pulsos: 3,5–7,9 mm) |
+| Velocidad articular del EKF frente a video | 2,5–7,7 °/s RMS, r ≥ 0,977 (pulsos con retardo τ: 11,3–29,7 °/s) |
 | Latencia pulso → movimiento (LED, 240 fps) | motor 1 29,8 ms, motor 2 22,9 ms (τ del modelo 25,7 ms) |
 | IMU sola, cuadrado | contorno −1,59 mm (−25 %), asentamiento ±1 mm ×0,36 |
 | IMU sola, transferencia | asentamiento ±1 mm ×0,57; sobrepaso +0,35 mm |
@@ -83,12 +84,13 @@ métricas por corrida difieren en menos de 1e-7 mm y las salidas estadísticas s
 
 | Paso | Script | Qué hace | Salida en `results/` |
 |---|---|---|---|
-| 1 | `s5_ekf_video.py` | S5: error del EKF (sombra) y de los pulsos frente al video | `s5_ekf_video.json`, `.log` |
+| 1 | `s5_ekf_video.py` | S5: error de posición y de velocidad articular del EKF (sombra) y de los pulsos frente al video | `s5_ekf_video.json`, `s5_velocidad_video.json`, `.log` |
 | 2 | `etapa1_sincronia_pose.py` | Rectifica cada video, sincroniza cada corrida (giro del distal en video ↔ gz) y ajusta la pose de la cámara | `sincronia.json`, `sincronia_y_pose.log` |
 | 3 | `etapa2_metricas.py` | Métricas por corrida: contorno, sobrepaso, asentamiento ±1 / ±0,5 mm, error estático, RP, vibración 2–4 Hz, saturación | `metricas_corrida.csv`, `metricas.json` |
 | 4 | `etapa3_estadistica.py` | Modelo factorial por tarea (sesión + FF × IMU × carga), contrastes emparejados por bloque, Holm, círculos | `resultados_estadistica.txt` |
 | 5 | `etapa4_robustez.py` | Término FF × carga, pruebas de aleatorización dentro de bloque (20 000) y de cambio de signo exactas, corridas bajo un cuadro de video | `robustez.txt` |
-| 6–12 | `figuras/fig0.py` … `fig6.py` | Figuras del artículo (fig0 = Fig. 1, fig1 … fig6 = Fig. 2 … 7) | `figures/` |
+| 6 | `etapa5_bloques_censura.py` | Modelo con efecto fijo por bloque, pruebas de aleatorización dentro de bloque con Holm (Tabla 2), corridas en el piso de un cuadro y pruebas sobre rangos | `bloques_censura.txt`, `.json` |
+| 7–13 | `figuras/fig0.py` … `fig6.py` | Figuras del artículo (fig0 = Fig. 1, fig1 … fig6 = Fig. 2 … 7) | `figures/` |
 
 `figuras/resumen_grafico.py` genera el resumen gráfico (`figures/resumen_grafico.png`, 2656 × 1062 px) a partir de
 `results/metricas_corrida.csv` y de la foto `figures/foto_montaje.jpg`; la posición de la IMU, que va dentro del
@@ -128,7 +130,7 @@ sobre el archivo).
 Sin ablación del acelerómetro en el robot; la variante LQR del firmware (`lqr_tabla.h`) no se probó en el robot;
 carga de 101 g (menor que 150–250 g); la corrección llega al recorte de ±1° el 18–30 % del tiempo en C y D; pose de
 la cámara de S6 ajustada en reposos (error estático absoluto solo con S7); registro de la IMU a ≈ 85 Hz en C y D por
-huecos del registro.
+huecos del registro; un solo retardo τ para ambas articulaciones; sin análisis de sensibilidad de τ, α y el recorte.
 
 ## Uso de IA
 

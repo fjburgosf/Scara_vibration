@@ -1,13 +1,21 @@
 
 VIDEO 20261201_101500 marcador 100.0%  cuadro 20 mm RMS 0.08 mm
 pose con 24 reposos: RMS 1.41 mm max 1.73
+VEL Figura: Cuadrado         c=  0 | ref RMS 38.7/39.9 deg/s | EKF RMSE 3.2/7.5 r 0.997/0.989 lag -5 ms | pulsos(t-tau) RMSE 26.5/27.5 r 0.812/0.796 lag -45 ms
 10:15:08 Figura: Cuadrado         c=  0 | sinc: r_vel 0.72 (d 1.04 s, reloj 2.34) r_gz 0.996 | error vs video: EKF RMS 2.74 p95 5.35 max 7.66 mm | solo pulsos RMS 6.93 p95 16.39 max 24.64 mm
+VEL Figura: Cuadrado         c=  0 | ref RMS 38.9/39.8 deg/s | EKF RMSE 3.1/6.7 r 0.997/0.992 lag +0 ms | pulsos(t-tau) RMSE 24.3/26.8 r 0.818/0.783 lag -45 ms
 10:15:18 Figura: Cuadrado         c=  0 | sinc: r_vel 0.71 (d 11.08 s, reloj 12.40) r_gz 0.998 | error vs video: EKF RMS 3.29 p95 6.63 max 9.17 mm | solo pulsos RMS 6.95 p95 17.00 max 24.07 mm
-10:15:31 Figura: CÃ­rculo          c=  0 | sinc: r_vel 0.75 (d 22.19 s, reloj 23.06) r_gz 0.998 | error vs video: EKF RMS 2.73 p95 5.04 max 9.93 mm | solo pulsos RMS 6.29 p95 16.15 max 23.49 mm
-10:15:43 Figura: CÃ­rculo          c=  0 | sinc: r_vel 0.77 (d 34.05 s, reloj 35.47) r_gz 0.998 | error vs video: EKF RMS 3.45 p95 7.35 max 15.05 mm | solo pulsos RMS 5.98 p95 16.08 max 24.45 mm
+VEL Figura: Círculo          c=  0 | ref RMS 33.0/33.2 deg/s | EKF RMSE 2.5/4.9 r 0.998/0.994 lag +0 ms | pulsos(t-tau) RMSE 21.6/21.8 r 0.794/0.783 lag -50 ms
+10:15:31 Figura: Círculo          c=  0 | sinc: r_vel 0.75 (d 22.19 s, reloj 23.06) r_gz 0.998 | error vs video: EKF RMS 2.73 p95 5.04 max 9.93 mm | solo pulsos RMS 6.29 p95 16.15 max 23.49 mm
+VEL Figura: Círculo          c=  0 | ref RMS 31.4/30.8 deg/s | EKF RMSE 2.8/6.8 r 0.998/0.993 lag -5 ms | pulsos(t-tau) RMSE 18.9/19.4 r 0.827/0.807 lag -45 ms
+10:15:43 Figura: Círculo          c=  0 | sinc: r_vel 0.77 (d 34.05 s, reloj 35.47) r_gz 0.998 | error vs video: EKF RMS 3.45 p95 7.35 max 15.05 mm | solo pulsos RMS 5.98 p95 16.08 max 24.45 mm
+VEL Pick and place 10 ciclos c=  0 | ref RMS 32.4/14.1 deg/s | EKF RMSE 3.4/7.1 r 0.996/0.980 lag +0 ms | pulsos(t-tau) RMSE 23.3/11.3 r 0.811/0.767 lag -60 ms
 10:17:17 Pick and place 10 ciclos c=  0 | sinc: r_vel 0.66 (d 54.13 s, reloj 55.56) r_gz 0.998 | error vs video: EKF RMS 2.68 p95 4.39 max 6.17 mm | solo pulsos RMS 3.52 p95 6.97 max 11.74 mm
 
 VIDEO 20261201_102029 marcador 100.0%  cuadro 20 mm RMS 0.09 mm
 pose con 21 reposos: RMS 1.60 mm max 1.78
+VEL Figura: Cuadrado         c=100 | ref RMS 43.4/42.5 deg/s | EKF RMSE 3.4/7.7 r 0.997/0.991 lag -5 ms | pulsos(t-tau) RMSE 28.7/29.7 r 0.801/0.769 lag -50 ms
 10:20:40 Figura: Cuadrado         c=100 | sinc: r_vel 0.70 (d 2.98 s, reloj 4.48) r_gz 0.998 | error vs video: EKF RMS 2.61 p95 5.56 max 8.17 mm | solo pulsos RMS 7.91 p95 17.52 max 27.13 mm
+VEL Pick and place 10 ciclos c=100 | ref RMS 32.3/14.1 deg/s | EKF RMSE 3.2/6.3 r 0.996/0.977 lag -5 ms | pulsos(t-tau) RMSE 23.5/11.3 r 0.808/0.766 lag -65 ms
 10:22:18 Pick and place 10 ciclos c=100 | sinc: r_vel 0.66 (d 26.52 s, reloj 27.87) r_gz 0.998 | error vs video: EKF RMS 2.47 p95 4.03 max 7.47 mm | solo pulsos RMS 3.64 p95 7.20 max 12.81 mm
+VEL resumen: EKF RMSE 2.5-7.7 deg/s, r 0.977-0.998, lag -5 a +0 ms | pulsos RMSE 11.3-29.7 deg/s, r 0.766-0.827, lag -65 a -45 ms | ref RMS 14.1-43.4 deg/s

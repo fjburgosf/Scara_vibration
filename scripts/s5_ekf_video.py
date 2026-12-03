@@ -11,7 +11,9 @@ def hms(s): h,mi,se=int(s[:2]),int(s[2:4]),int(s[4:6]); return h*3600+mi*60+se
 def run(d):
     a=np.genfromtxt(d+"/imu.csv",delimiter=",",names=True); i=json.load(open(d+"/info.json",encoding="utf-8")); return a,i
 VID={"20261201_101500":["10-15-10","10-15-20","10-15-34","10-15-45","10-17-19"],"20261201_102029":["10-20-42","10-22-20"]}
-res=[]; todas=[]
+res=[]; todas=[]; vel=[]
+from scipy.signal import savgol_filter
+SG_N=9; TAU=0.02572   # ventana del derivador del video (cuadros) y retardo del modelo del servo (s), como en el firmware
 for vid,tags in VID.items():
     v=np.genfromtxt(os.path.join(DATOS,"marcador","S5_%s_marcador.csv"%vid),delimiter=",",names=True)
     G,Pv,rmsq=vr.rectificar(v); tv=v["t_s"]; Pv=Pv*[1,-1]   # espejo (calibracion: True)
@@ -73,12 +75,43 @@ for vid,tags in VID.items():
         Pp=R["Pc"][m_]
         ee=np.hypot(*(Pe-Pvid).T); ep=np.hypot(*(Pp-Pvid).T)
         R.update(e_ekf=ee,e_pul=ep,tt=t[m_])
+        # velocidades articulares (variable que usa la ley): EKF frente a la derivada de los angulos del video
+        # (cinematica inversa de la posicion medida, rejilla de 60 Hz, Savitzky-Golay de 9 cuadros, orden 2, sin desfase)
+        okv=np.all(np.isfinite(qv),axis=1); g60=np.arange(tv[0],tv[-1],1/60.0)
+        qv60=np.column_stack([np.interp(g60,tv[okv],qv[okv,k]) for k in range(2)])
+        wv60=savgol_filter(qv60,SG_N,2,deriv=1,delta=1/60.0,axis=0)*57.29578
+        den=(tt>=g60[SG_N])&(tt<=g60[-SG_N])
+        refv=lambda tq: np.column_stack([np.interp(tq,g60,wv60[:,k]) for k in range(2)])
+        we=np.column_stack([a["w1_ekf_dps"][m_],a["w2_ekf_dps"][m_]])[den]
+        wc=np.gradient(np.column_stack([a["q1_deg"],a["q2_deg"]]),t,axis=0)       # angulos emitidos (pulsos)
+        wp=np.column_stack([np.interp(t[m_]-TAU,t,wc[:,k]) for k in range(2)])[den]   # con el retardo del servo
+        wv=refv(tt[den])
+        def lag(w):   # retardo (s) que maximiza la correlacion con el video; positivo = atrasado respecto al video
+            Ls=np.arange(-0.15,0.1501,0.005)
+            rr=[np.mean([np.corrcoef(w[:,k],refv(tt[den]-L)[:,k])[0,1] for k in range(2)]) for L in Ls]
+            return float(Ls[int(np.argmax(rr))])
+        V=dict(run=R["i"]["fecha"],nombre=R["i"]["nombre"],carga=R["i"]["carga_g"],n=int(den.sum()),
+               rms_ref=[float(np.sqrt(np.mean(wv[:,k]**2))) for k in range(2)],
+               rmse_ekf=[float(np.sqrt(np.mean((we[:,k]-wv[:,k])**2))) for k in range(2)],
+               rmse_pul=[float(np.sqrt(np.mean((wp[:,k]-wv[:,k])**2))) for k in range(2)],
+               r_ekf=[float(np.corrcoef(we[:,k],wv[:,k])[0,1]) for k in range(2)],
+               r_pul=[float(np.corrcoef(wp[:,k],wv[:,k])[0,1]) for k in range(2)],
+               lag_ekf=lag(we),lag_pul=lag(wp))
+        vel.append(V)
+        print("VEL %-24s c=%3.0f | ref RMS %.1f/%.1f deg/s | EKF RMSE %.1f/%.1f r %.3f/%.3f lag %+.0f ms | pulsos(t-tau) RMSE %.1f/%.1f r %.3f/%.3f lag %+.0f ms"%(
+            R["i"]["nombre"][:24],R["i"]["carga_g"],*V["rms_ref"],*V["rmse_ekf"],*V["r_ekf"],1000*V["lag_ekf"],*V["rmse_pul"],*V["r_pul"],1000*V["lag_pul"]))
         print("%s %-24s c=%3.0f | sinc: r_vel %.2f (d %.2f s, reloj %.2f) r_gz %.3f | error vs video: EKF RMS %.2f p95 %.2f max %.2f mm | solo pulsos RMS %.2f p95 %.2f max %.2f mm"%(
             os.path.basename(R["d"] if isinstance(R["d"],str) else R["i"]["nombre"])[:0]+R["i"]["fecha"][11:],R["i"]["nombre"][:24],R["i"]["carga_g"],R["r_vel"],R["d"],R["c0"],R["r_gz"],
             np.sqrt(np.mean(ee**2)),np.percentile(ee,95),ee.max(),np.sqrt(np.mean(ep**2)),np.percentile(ep,95),ep.max()))
         res.append(dict(video=vid,run=R["i"]["fecha"],nombre=R["i"]["nombre"],carga=R["i"]["carga_g"],r_vel=R["r_vel"],r_gz=R["r_gz"],
                         ekf_rms=float(np.sqrt(np.mean(ee**2))),ekf_p95=float(np.percentile(ee,95)),pul_rms=float(np.sqrt(np.mean(ep**2))),pul_p95=float(np.percentile(ep,95))))
-json.dump(res,open(os.path.join(RES,"s5_ekf_video.json"),"w"),indent=1,ensure_ascii=False)
+json.dump(res,open(os.path.join(RES,"s5_ekf_video.json"),"w",encoding="utf-8"),indent=1,ensure_ascii=False)
+json.dump(vel,open(os.path.join(RES,"s5_velocidad_video.json"),"w",encoding="utf-8"),indent=1,ensure_ascii=False)
+print("VEL resumen: EKF RMSE %.1f-%.1f deg/s, r %.3f-%.3f, lag %+.0f a %+.0f ms | pulsos RMSE %.1f-%.1f deg/s, r %.3f-%.3f, lag %+.0f a %+.0f ms | ref RMS %.1f-%.1f deg/s"%(
+    min(min(v["rmse_ekf"]) for v in vel),max(max(v["rmse_ekf"]) for v in vel),min(min(v["r_ekf"]) for v in vel),max(max(v["r_ekf"]) for v in vel),
+    1000*min(v["lag_ekf"] for v in vel),1000*max(v["lag_ekf"] for v in vel),
+    min(min(v["rmse_pul"]) for v in vel),max(max(v["rmse_pul"]) for v in vel),min(min(v["r_pul"]) for v in vel),max(max(v["r_pul"]) for v in vel),
+    1000*min(v["lag_pul"] for v in vel),1000*max(v["lag_pul"] for v in vel),min(min(v["rms_ref"]) for v in vel),max(max(v["rms_ref"]) for v in vel)))
 
 import pickle
 pickle.dump([dict(nombre=R["i"]["nombre"],carga=R["i"]["carga_g"],fecha=R["i"]["fecha"],tt=R["tt"],e_ekf=R["e_ekf"],e_pul=R["e_pul"]) for R in todas],open(os.path.join(CACHE,"s5_series.pkl"),"wb"))
