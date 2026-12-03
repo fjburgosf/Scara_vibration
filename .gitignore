@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 venv/
 *.mp4
+!videos/*.mp4
 *.mov
 results/cache/
 build/
