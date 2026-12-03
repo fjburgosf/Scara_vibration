@@ -4,8 +4,19 @@ import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from estilo import *
 import numpy as np, matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyBboxPatch
-fig=plt.figure(figsize=(17.5*CM,7.4*CM)); gs=fig.add_gridspec(1,2,width_ratios=[1,1.05],wspace=0.62)
-ax=fig.add_subplot(gs[0]); ax.set_aspect("equal")
+import json
+from PIL import Image
+fig=plt.figure(figsize=(17.5*CM,13.2*CM)); gs=fig.add_gridspec(1,2,width_ratios=[1,1.15],wspace=0.04,left=0.02,right=0.99,top=0.95,bottom=0.39)
+gb=fig.add_gridspec(1,1,left=0.25,right=0.97,top=0.31,bottom=0.075)
+# a: foto cenital del montaje con la IMU (dentro del distal derecho)
+ax=fig.add_subplot(gs[0,0]); Y0=180
+im=Image.open(os.path.join(FIGS,"foto_montaje.jpg")); im=im.crop((0,Y0,im.size[0],im.size[1]))
+ax.imshow(np.asarray(im)); ax.axis("off"); panel(ax,"a",-0.02)
+ix,iy=json.load(open(os.path.join(FIGS,"foto_montaje.json")))["imu_px"]; iy-=Y0
+ax.add_patch(Circle((ix,iy),48,fc="none",ec="black",lw=1.1,zorder=5))
+ax.annotate("BNO055 IMU\n(inside the right\ndistal link)",xy=(ix+40,iy-25),xytext=(ix+300,iy-250),fontsize=6.8,ha="center",va="center",
+            bbox=dict(boxstyle="square,pad=0.3",fc="white",ec="black",lw=0.6),arrowprops=dict(arrowstyle="-",color="black",lw=0.8,shrinkA=0,shrinkB=0),zorder=6)
+ax=fig.add_subplot(gs[0,1]); ax.set_aspect("equal")
 L1=L4=120; L2=L3=180; D=150
 E=np.array([75.,215.])
 def codo(base,Lp,Ld,E,signo):
@@ -32,9 +43,9 @@ ax.text(75,245,"square 100 mm",ha="center",fontsize=6.6); ax.text(75,134,"circle
 ax.text(A1[0],-12,"motor 1\n$q_1$",ha="center",va="top",fontsize=6.8); ax.text(A2[0],-12,"motor 2\n$q_2$",ha="center",va="top",fontsize=6.8)
 ax.text(B1[0]-6,B1[1],"$L_1$=120",ha="right",fontsize=6.4,color=MUTED); ax.text(B2[0]+6,B2[1],"$L_4$=120",ha="left",fontsize=6.4,color=MUTED)
 ax.text(75,8,"D = 150 mm",ha="center",fontsize=6.4,color=MUTED); ax.text(E[0]-12,E[1]+4,"E",fontsize=7.5,fontweight="bold",ha="right")
-ax.set_xlim(-70,215); ax.set_ylim(-45,290); ax.axis("off"); None; panel(ax,"a")
-# b: cadena de latencias
-ax=fig.add_subplot(gs[1])
+ax.set_xlim(-70,225); ax.set_ylim(-45,275); ax.axis("off"); panel(ax,"b",0.0)
+# c: cadena de latencias
+ax=fig.add_subplot(gb[0,0])
 filas=[("Planner tick\n(IK, 250 Hz)",0,4,"bound"),("IMU sample + EKF\n(100 Hz, compute ≤ 1.9 ms)",0,11.9,"bound"),
        ("Servo, motor 2\n(pulse → motion)",22.9,(21.6,26.6),"meas"),("Servo, motor 1\n(pulse → motion)",29.8,(28.2,31.3),"meas")]
 ys=[]; labs=[]
@@ -46,7 +57,6 @@ for k,(lab,v,ext,tipo) in enumerate(filas):
         ax.plot([ext[0],ext[1]],[y,y],color=INK,lw=1.4); ax.plot(v,y,"o",color=INK,ms=5); ax.text(ext[1]+0.8,y,"%.1f ms"%v,va="center",fontsize=7)
 ax.axvline(25.7,color="black",lw=0.8,ls=(0,(4,2))); ax.text(25.9,3.5,"identified τ\n= 25.7 ms",color=INK,fontsize=6.8,va="center")
 ax.set_ylim(-0.6,3.9); ax.set_xlim(0,40); ax.set_yticks(ys); ax.set_yticklabels(labs,fontsize=7); ax.tick_params(axis="y",length=0)
-ax.set_xlabel("Delay (ms)"); None; ax.grid(axis="x"); ax.set_axisbelow(True); panel(ax,"b",-0.5)
+ax.set_xlabel("Delay (ms)"); None; ax.grid(axis="x"); ax.set_axisbelow(True); panel(ax,"c",-0.3)
 None
-fig.subplots_adjust(bottom=0.2,top=0.9,left=0.02,right=0.985)
 fig.savefig(os.path.join(FIGS,"fig1_plataforma.png")); fig.savefig(os.path.join(FIGS,"fig1_plataforma.pdf"))
