@@ -90,6 +90,17 @@ full run reproduces the tables of the article. With other library versions, the 
 | 6 | `etapa5_bloques_censura.py` | Main analysis of the article (Table 2): model with block fixed effects (8 per task) and FF × IMU × payload, within-block randomization tests with Holm, runs at the one-frame floor and rank tests | `bloques_censura.txt`, `.json` |
 | 7–13 | `figuras/fig0.py` … `fig6.py` | Figures of the article (fig0 = Fig. 1, fig1 … fig6 = Fig. 2 … 7) | `figures/` |
 
+Source of the statistics reported in the article:
+
+- Table 2 and the factorial effects in Results (eight blocks as fixed effects, FF × IMU × payload including the
+  exploratory three-way term, within-block randomization p-values, Holm on the primary metrics, rank tests for the
+  censored settling times) come from step 6, `etapa5_bloques_censura.py` → `results/bloques_censura.txt`.
+- The block-paired contrasts between strategies (e.g. C − A, D − B with 95 % CI) come from step 4,
+  `etapa3_estadistica.py` → `results/resultados_estadistica.txt`, and their exact sign-flip p-values from step 5,
+  `etapa4_robustez.py` → `results/robustez.txt`.
+- The factorial models with a session effect in steps 4 and 5 are the earlier analysis. They are kept for
+  reference and are not the model reported in Table 2.
+
 `figuras/resumen_grafico.py` generates the graphical abstract (`figures/resumen_grafico.png`, 2656 × 1062 px) from
 `results/metricas_corrida.csv` and the photo `figures/foto_montaje.jpg`. The position of the IMU, which is inside the
 right distal link, is marked with the coordinates in `figures/foto_montaje.json`.
