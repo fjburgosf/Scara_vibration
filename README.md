@@ -1,6 +1,4 @@
-# Active vibration suppression in a parallel-SCARA robot with a single IMU
-
-**Single-IMU State Estimation and Reference-Level Active Damping for a Pulse-Commanded Parallel-SCARA Robot**
+# Single-IMU State Estimation and Reference-Level Active Damping for a Pulse-Commanded Parallel-SCARA Robot
 
 Datos crudos, scripts de análisis, resultados, figuras y firmware del artículo sobre la supresión activa de
 vibraciones en la etapa X-Y (mecanismo de cinco barras) de un robot SCARA paralelo con servomotores integrados
