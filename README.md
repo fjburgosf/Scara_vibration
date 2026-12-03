@@ -15,12 +15,12 @@ acquisition app and the raw file names are in Spanish, as they were used during 
 
 ## Authors
 
-| Author | ORCID | Contribution |
-|---|---|---|
-| Luna Valentina Niebles Gil | [0009-0004-1444-9391](https://orcid.org/0009-0004-1444-9391) | Investigation, data curation, software, validation, visualization, writing – review and editing |
-| Isaias Lazaro Charry | [0009-0001-7500-0123](https://orcid.org/0009-0001-7500-0123) | Investigation, data curation, software, validation, visualization, writing – review and editing |
-| Roiman Armando Cardenas Rosado | [0009-0009-8191-646X](https://orcid.org/0009-0009-8191-646X) | Resources (mechanical design, manufacturing and assembly of the robot), investigation, validation, writing – review and editing |
-| Francisco Javier Burgos Flórez (corresponding author, fjburgosf@unal.edu.co) | [0000-0002-5381-1398](https://orcid.org/0000-0002-5381-1398) | Conceptualization, methodology, formal analysis, resources, supervision, project administration, writing – original draft, writing – review and editing |
+| Author | ORCID |
+|---|---|
+| Luna Valentina Niebles Gil | [0009-0004-1444-9391](https://orcid.org/0009-0004-1444-9391) |
+| Isaias Lazaro Charry | [0009-0001-7500-0123](https://orcid.org/0009-0001-7500-0123) |
+| Roiman Armando Cardenas Rosado | [0009-0009-8191-646X](https://orcid.org/0009-0009-8191-646X) |
+| Francisco Javier Burgos Flórez (corresponding author, fjburgosf@unal.edu.co) | [0000-0002-5381-1398](https://orcid.org/0000-0002-5381-1398) |
 
 Escuela de Pregrado, Dirección Académica, Vicerrectoría de Sede, Universidad Nacional de Colombia, Sede La Paz, La Paz,
 Cesar, Colombia.
