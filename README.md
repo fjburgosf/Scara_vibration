@@ -58,10 +58,10 @@ A base, B FF, C IMU, D FF + IMU. Referencia independiente: video a 60 fps de un 
 │   └── R5B_Lab_0.4.1/         ← aplicación de escritorio de adquisición (genera imu.csv, telemetria.csv, info.json)
 ├── scripts/                   ← análisis (tabla abajo)
 │   ├── lib/                   ← modelo del robot (modelo5b.py) y reconstrucción de video (video_real.py)
-│   ├── figuras/               ← figuras 1–7 (fig0.py = Fig. 1, flujo de la metodología)
+│   ├── figuras/               ← figuras 1–7 (fig0.py = Fig. 1, flujo de la metodología) y resumen gráfico
 │   └── video_tracking/        ← seguimiento del marcador en los .mp4 (paso previo, opcional)
 ├── results/                   ← salidas numéricas y registros (results/cache/ no se versiona)
-└── figures/                   ← figuras 1–7 (PNG a 300 dpi y PDF)
+└── figures/                   ← figuras 1–7 (PNG a 300 dpi y PDF), resumen gráfico y foto del montaje
 ```
 
 Cada carpeta de corrida tiene `imu.csv` (IMU, EKF y Δq a 100 Hz), `telemetria.csv` y `info.json` (configuración:
@@ -89,6 +89,10 @@ métricas por corrida difieren en menos de 1e-7 mm y las salidas estadísticas s
 | 4 | `etapa3_estadistica.py` | Modelo factorial por tarea (sesión + FF × IMU × carga), contrastes emparejados por bloque, Holm, círculos | `resultados_estadistica.txt` |
 | 5 | `etapa4_robustez.py` | Término FF × carga, pruebas de aleatorización dentro de bloque (20 000) y de cambio de signo exactas, corridas bajo un cuadro de video | `robustez.txt` |
 | 6–12 | `figuras/fig0.py` … `fig6.py` | Figuras del artículo (fig0 = Fig. 1, fig1 … fig6 = Fig. 2 … 7) | `figures/` |
+
+`figuras/resumen_grafico.py` genera el resumen gráfico (`figures/resumen_grafico.png`, 2656 × 1062 px) a partir de
+`results/metricas_corrida.csv` y de la foto `figures/foto_montaje.jpg`; la posición de la IMU, que va dentro del
+eslabón distal derecho, se marca con las coordenadas de `figures/foto_montaje.json`.
 
 `orden_doe.py` y `orden_s8.py` generan el orden aleatorizado de las corridas (ya incluido en `data/raw`).
 

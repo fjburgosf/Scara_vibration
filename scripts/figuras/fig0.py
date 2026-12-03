@@ -8,7 +8,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 FASES = [
     ("1  Platform and model",
-     ["Parallel-SCARA\nfive-bar arm", "2 × JMC iHSV57 servos\n(STEP/DIR pulses)", "ESP32-S3\nmicrocontroller", "BNO055 IMU on the\nright distal link"],
+     ["Parallel-SCARA\nfive-bar arm", "2 × JMC iHSV57 servos\n(STEP/DIR pulses)", "ESP32-S3\nmicrocontroller", "BNO055 IMU inside\nthe right distal link"],
      ["Servo model (1),\nfixed parameters", "Drive tuning frozen", "LED delay test, 240 fps"],
      "Model and delay τ"),
     ("2  Estimator and control",
