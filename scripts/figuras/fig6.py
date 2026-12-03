@@ -20,7 +20,7 @@ for e in "ABCD":
         ax.errorbar(x[0],y[0],xerr=[[x[0]-x[1]],[x[2]-x[0]]],yerr=[[y[0]-y[1]],[y[2]-y[0]]],fmt=MK[e],ms=5,color=COL[e],mfc=COL[e] if c=="con" else "white",mec=COL[e],elinewidth=0.8,capsize=0,zorder=3)
 ax.set_xscale("log"); ax.xaxis.set_major_locator(FixedLocator([0.1,0.2,0.5,1])); ax.xaxis.set_minor_locator(NullLocator()); ax.xaxis.set_major_formatter(FuncFormatter(lambda v,p:"%g"%v))
 ax.set_xlabel("Settling time to ±1 mm (s)"); ax.set_ylabel("Contour error RMS (mm)"); ax.set_ylim(0,8.2); ax.grid(True); ax.set_axisbelow(True)
-ax.set_title("Square: accuracy vs settling",loc="left"); ax.annotate("better",xy=(0.075,0.25),xytext=(0.13,0.75),fontsize=7,color=MUTED,arrowprops=dict(arrowstyle="->",color=MUTED,lw=0.7)); panel(ax,"a")
+None; panel(ax,"a")
 # b: FF x IMU en contorno del cuadrado
 ax=fig.add_subplot(gs[1])
 for imu,ls in ((0,"-"),(1,"--")):
@@ -28,7 +28,7 @@ for imu,ls in ((0,"-"),(1,"--")):
     ax.errorbar([0,1],[y[0] for y in ys],yerr=[[y[0]-y[1] for y in ys],[y[2]-y[0] for y in ys]],color=INK,ls=ls,marker="o" if imu==0 else "^",ms=4.5,mfc="white" if imu==0 else INK,elinewidth=0.8,capsize=2,lw=1.0)
     ax.text(1.06,ys[1][0],"IMU on" if imu else "IMU off",va="center",fontsize=7)
 ax.set_xticks([0,1]); ax.set_xticklabels(["FF off","FF on"]); ax.set_xlim(-0.25,1.45); ax.set_ylim(0,7.6)
-ax.set_ylabel("Contour error RMS (mm)"); ax.set_title("Square: FF × IMU interaction",loc="left"); ax.grid(axis="y"); ax.set_axisbelow(True); panel(ax,"b")
+ax.set_ylabel("Contour error RMS (mm)"); None; ax.grid(axis="y"); ax.set_axisbelow(True); panel(ax,"b")
 # c: carga por estrategia, transferencia ts1
 ax=fig.add_subplot(gs[2])
 for k,e in enumerate("ABCD"):
@@ -40,7 +40,7 @@ ax.set_yscale("log"); logticks(ax,[0.01,0.02,0.05,0.1,0.2,0.5])
 ax.axhline(1/60,color=MUTED,lw=0.8,ls=":",zorder=0); ax.text(0.5,1/60*0.86,"one video frame (1/60 s)",color=MUTED,fontsize=7.5,ha="center",va="top")
 ax.set_ylim(0.012,0.6)
 ax.set_xticks([0,1]); ax.set_xticklabels(["0 g","101 g"]); ax.set_xlim(-0.3,1.3)
-ax.set_ylabel("Settling time to ±1 mm (s)"); ax.set_title("Transfer: load sensitivity",loc="left"); ax.grid(axis="y"); ax.set_axisbelow(True); panel(ax,"c")
+ax.set_ylabel("Settling time to ±1 mm (s)"); None; ax.grid(axis="y"); ax.set_axisbelow(True); panel(ax,"c")
 h=[Line2D([],[],color=COL[e],marker=MK[e],ms=4,lw=1.2,label=NOM[e].replace("  "," ")) for e in "ABCD"]
 h+=[Line2D([],[],marker="o",ls="",ms=4,mfc="white",mec=MUTED,label="0 g"),Line2D([],[],marker="o",ls="",ms=4,mfc=MUTED,mec=MUTED,label="101 g")]
 fig.legend(handles=h,loc="lower center",ncol=6,frameon=False,bbox_to_anchor=(0.5,-0.01),handlelength=1.6,columnspacing=1.1)

@@ -8,6 +8,7 @@ import os, sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspa
 from rutas import *
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from estilo import *
+COL={"A":"#257de0","B":"#f47230","C":"#00b894","D":"#f2a600"}   # paleta propia del resumen grafico (sin cambios)
 import numpy as np, pandas as pd, matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyBboxPatch, FancyArrowPatch
 

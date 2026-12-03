@@ -1,3 +1,7 @@
+"""Fig. 4: validacion del estimador en modo sombra.
+(a) error de posicion frente al video en el cuadrado sin carga; (b) RMS de las siete corridas;
+(c) decaimiento de los golpes frente a alfa; (d, e) velocidad articular del video, del EKF y de los pulsos
+retrasados tau, en la misma corrida del panel (a)."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rutas import *
 import sys,glob,json,pickle,csv; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -5,14 +9,17 @@ from estilo import *
 import numpy as np, matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 S=pickle.load(open(os.path.join(CACHE,"s5_series.pkl"),"rb"))
-PUL="#8a8a8a"; EKF="#257de0"
-fig=plt.figure(figsize=(17.5*CM,6.6*CM)); gs=fig.add_gridspec(1,3,width_ratios=[1.35,1,1],wspace=0.42)
-ax=fig.add_subplot(gs[0]); r=[x for x in S if x["nombre"].startswith("Figura: Cuadrado") and x["carga"]==0][0]
+PUL="#7f7f7f"; EKF="#1f77b4"
+fig=plt.figure(figsize=(17.5*CM,12.4*CM))
+gs=fig.add_gridspec(2,3,width_ratios=[1.35,1,1],height_ratios=[1,1],wspace=0.42,hspace=0.62)
+# a: error de posicion en una corrida del cuadrado sin carga
+ax=fig.add_subplot(gs[0,0]); r=[x for x in S if x["nombre"].startswith("Figura: Cuadrado") and x["carga"]==0][0]
 t0=r["tt"][np.argmax(r["e_pul"]>r["e_pul"][:50].mean()+1.5)]-0.3
 ax.plot(r["tt"]-t0,r["e_pul"],color=PUL,lw=1.0,label="Commanded pulses only"); ax.plot(r["tt"]-t0,r["e_ekf"],color=EKF,lw=1.1,label="EKF estimate")
 ax.set_xlim(0,2.6); ax.set_ylim(0,32); ax.set_xlabel("Time from motion onset (s)"); ax.set_ylabel("Position error vs video (mm)")
-ax.set_title("Square 200/2000, shadow mode (0 g)",loc="left"); ax.legend(frameon=False,loc="upper left",ncol=2,columnspacing=1.0,handlelength=1.4,fontsize=7); ax.grid(axis="y"); ax.set_axisbelow(True); panel(ax,"a")
-ax=fig.add_subplot(gs[1])
+ax.legend(frameon=False,loc="upper left",ncol=2,columnspacing=1.0,handlelength=1.4,fontsize=7); ax.grid(axis="y"); ax.set_axisbelow(True); panel(ax,"a")
+# b: RMS de las siete corridas
+ax=fig.add_subplot(gs[0,1])
 for k,x in enumerate(S):
     p,e=np.sqrt(np.mean(x["e_pul"]**2)),np.sqrt(np.mean(x["e_ekf"]**2))
     mk="s" if "Cuadrado" in x["nombre"] else ("o" if "rculo" in x["nombre"] else "^")
@@ -20,11 +27,11 @@ for k,x in enumerate(S):
     ax.plot([0,1],[p,e],color="#c9c9c9",lw=0.8,zorder=1)
     ax.scatter([0],[p],marker=mk,s=18,facecolor="white" if x["carga"]==0 else PUL,edgecolor=PUL,zorder=3); ax.scatter([1],[e],marker=mk,s=18,facecolor=fc,edgecolor=EKF,zorder=3)
 ax.set_xticks([0,1]); ax.set_xticklabels(["Pulses\nonly","EKF"]); ax.set_xlim(-0.35,1.35); ax.set_ylim(0,9)
-ax.set_ylabel("RMS error vs video (mm)"); ax.set_title("Seven validation runs",loc="left"); ax.grid(axis="y"); ax.set_axisbelow(True); panel(ax,"b")
+ax.set_ylabel("RMS error vs video (mm)"); ax.grid(axis="y"); ax.set_axisbelow(True); panel(ax,"b")
 h=[Line2D([],[],marker=m,ls="",mfc="white",mec=MUTED,ms=4,label=l) for m,l in (("s","square"),("o","circle"),("^","transfer"))]+[Line2D([],[],marker="o",ls="",mfc=MUTED,mec=MUTED,ms=4,label="101 g")]
 ax.legend(handles=h,frameon=False,loc="upper right",fontsize=6.5,handletextpad=0.2,borderaxespad=0.1)
 # c: golpes con alfa
-ax=fig.add_subplot(gs[2]); L=os.path.join(DATOS,"S5","lecturas")
+ax=fig.add_subplot(gs[0,2]); L=os.path.join(DATOS,"S5","lecturas")
 for d in sorted(glob.glob(L+"/*Golpes*")):
     a=np.genfromtxt(d+"/imu.csv",delimiter=",",names=True); al=json.load(open(d+"/info.json"))["correccion_imu"]["alfa"]
     t=a["t_s"]; g=a["gz"]-np.median(a["gz"]); pk=[];k=0
@@ -37,8 +44,18 @@ for d in sorted(glob.glob(L+"/*Golpes*")):
     st=np.array(st)*1000; x=al+np.linspace(-0.012,0.012,len(st))
     ax.scatter(x,st,s=12,facecolor="white",edgecolor=EKF,zorder=3); ax.plot([al-0.025,al+0.025],[np.median(st)]*2,color=INK,lw=1.2,zorder=4)
 ax.set_xticks([0,0.1,0.2,0.3]); ax.set_xlabel("Damping gain α"); ax.set_ylabel("Decay to 10 % of the peak (ms)"); ax.set_ylim(0,None)
-ax.set_title("Tap response vs α",loc="left"); ax.grid(axis="y"); ax.set_axisbelow(True); panel(ax,"c")
-fig.subplots_adjust(bottom=0.2,top=0.88,left=0.065,right=0.985)
+ax.grid(axis="y"); ax.set_axisbelow(True); panel(ax,"c")
+# d, e: velocidad articular en la misma corrida del panel (a)
+v=r["vel"]; sub=fig.add_gridspec(2,2,height_ratios=[1,1],wspace=0.22,hspace=0.62,left=0.075,right=0.985,bottom=0.09,top=0.95)
+for k,(letra,nom) in enumerate((("d","Joint 1"),("e","Joint 2"))):
+    ax=fig.add_subplot(sub[1,k]); tt=v["t"]-t0
+    ax.plot(tt,v["pulsos"][:,k],color=PUL,lw=0.9,label="Pulses delayed by τ")
+    ax.plot(tt,v["video"][:,k],color="black",lw=1.1,label="Video (inverse kinematics)")
+    ax.plot(tt,v["ekf"][:,k],color=EKF,lw=1.0,ls=(0,(4,1.5)),label="EKF estimate")
+    ax.axhline(0,color="black",lw=0.5)
+    lim=1.3*np.abs(v["video"][:,k][(tt>0)&(tt<2.6)]).max(); ax.set_ylim(-lim,lim)
+    ax.set_xlim(0,2.6); ax.set_xlabel("Time from motion onset (s)"); ax.set_ylabel("%s rate (°/s)"%nom)
+    ax.grid(axis="y"); ax.set_axisbelow(True); panel(ax,letra,-0.09)
+    if k==0: fig.legend(*ax.get_legend_handles_labels(),frameon=False,loc="center",ncol=3,fontsize=7,handlelength=2.0,columnspacing=1.5,bbox_to_anchor=(0.5,0.475))
+fig.subplots_adjust(bottom=0.09,top=0.95,left=0.075,right=0.985)
 fig.savefig(os.path.join(FIGS,"fig3_estimador.png")); fig.savefig(os.path.join(FIGS,"fig3_estimador.pdf"))
-
-print("medianas golpes")

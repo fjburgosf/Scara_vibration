@@ -98,6 +98,7 @@ for vid,tags in VID.items():
                r_pul=[float(np.corrcoef(wp[:,k],wv[:,k])[0,1]) for k in range(2)],
                lag_ekf=lag(we),lag_pul=lag(wp))
         vel.append(V)
+        R["vel"]=dict(t=t[m_][den],video=wv,ekf=we,pulsos=wp)   # series para la Fig. 4 (sin cambiar ningun calculo)
         print("VEL %-24s c=%3.0f | ref RMS %.1f/%.1f deg/s | EKF RMSE %.1f/%.1f r %.3f/%.3f lag %+.0f ms | pulsos(t-tau) RMSE %.1f/%.1f r %.3f/%.3f lag %+.0f ms"%(
             R["i"]["nombre"][:24],R["i"]["carga_g"],*V["rms_ref"],*V["rmse_ekf"],*V["r_ekf"],1000*V["lag_ekf"],*V["rmse_pul"],*V["r_pul"],1000*V["lag_pul"]))
         print("%s %-24s c=%3.0f | sinc: r_vel %.2f (d %.2f s, reloj %.2f) r_gz %.3f | error vs video: EKF RMS %.2f p95 %.2f max %.2f mm | solo pulsos RMS %.2f p95 %.2f max %.2f mm"%(
@@ -114,4 +115,4 @@ print("VEL resumen: EKF RMSE %.1f-%.1f deg/s, r %.3f-%.3f, lag %+.0f a %+.0f ms 
     1000*min(v["lag_pul"] for v in vel),1000*max(v["lag_pul"] for v in vel),min(min(v["rms_ref"]) for v in vel),max(max(v["rms_ref"]) for v in vel)))
 
 import pickle
-pickle.dump([dict(nombre=R["i"]["nombre"],carga=R["i"]["carga_g"],fecha=R["i"]["fecha"],tt=R["tt"],e_ekf=R["e_ekf"],e_pul=R["e_pul"]) for R in todas],open(os.path.join(CACHE,"s5_series.pkl"),"wb"))
+pickle.dump([dict(nombre=R["i"]["nombre"],carga=R["i"]["carga_g"],fecha=R["i"]["fecha"],tt=R["tt"],e_ekf=R["e_ekf"],e_pul=R["e_pul"],vel=R.get("vel")) for R in todas],open(os.path.join(CACHE,"s5_series.pkl"),"wb"))

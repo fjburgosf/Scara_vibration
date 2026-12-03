@@ -12,7 +12,7 @@ for f in sorted(glob.glob(os.path.join(CACHE,"corridas","*.pkl"))):
         s=(r["tv"]>0)&(r["tv"]<6.2); e=d["estrategia"]; ax.plot(r["xv"][s],r["yv"][s],color=COL[e],lw=1.0,zorder=3 if e in "BD" else 2)
 ax.plot([25,125,125,25,25],[240,240,140,140,240],color=INK,ls=(0,(3,2)),lw=0.8,zorder=4)
 ax.set_aspect("equal"); ax.set_xlim(10,140); ax.set_ylim(122,252); ax.set_xlabel("x (mm)"); ax.set_ylabel("y (mm)")
-ax.set_title("Measured path, block 13 (0 g)",loc="left")
+None
 for e,(x,y) in {"A":(117,128),"C":(131,150),"B":(60,145),"D":(40,232)}.items(): pass
 ax.annotate("commanded",(46,226),color=INK,fontsize=7); panel(ax,"a")
 def dots(ax,met,ylab,titulo,log=False):
@@ -23,7 +23,7 @@ def dots(ax,met,ylab,titulo,log=False):
             jit=np.linspace(-0.06,0.06,len(v))
             ax.scatter(x+jit,v,s=12,marker=MK[e],facecolor=COL[e] if c=="con" else "white",edgecolor=COL[e],linewidth=0.9,zorder=3)
             m=np.exp(np.log(v).mean()) if log else v.mean(); ax.plot([x-0.13,x+0.13],[m,m],color=INK,lw=1.1,zorder=4)
-    ax.set_xticks(range(4)); ax.set_xticklabels(["A","B","C","D"]); ax.set_ylabel(ylab); ax.set_title(titulo,loc="left")
+    ax.set_xticks(range(4)); ax.set_xticklabels(["A","B","C","D"]); ax.set_ylabel(ylab); None
     if log: ax.set_yscale("log"); logticks(ax,[0.05,0.1,0.2,0.5,1,2])
     ax.grid(axis="y"); ax.set_axisbelow(True)
 ax=fig.add_subplot(gs[1]); dots(ax,"cont_rms","Contour error RMS (mm)","Contour error"); ax.set_ylim(0,None); panel(ax,"b")

@@ -87,9 +87,9 @@ métricas por corrida difieren en menos de 1e-7 mm y las salidas estadísticas s
 | 1 | `s5_ekf_video.py` | S5: error de posición y de velocidad articular del EKF (sombra) y de los pulsos frente al video | `s5_ekf_video.json`, `s5_velocidad_video.json`, `.log` |
 | 2 | `etapa1_sincronia_pose.py` | Rectifica cada video, sincroniza cada corrida (giro del distal en video ↔ gz) y ajusta la pose de la cámara | `sincronia.json`, `sincronia_y_pose.log` |
 | 3 | `etapa2_metricas.py` | Métricas por corrida: contorno, sobrepaso, asentamiento ±1 / ±0,5 mm, error estático, RP, vibración 2–4 Hz, saturación | `metricas_corrida.csv`, `metricas.json` |
-| 4 | `etapa3_estadistica.py` | Modelo factorial por tarea (sesión + FF × IMU × carga), contrastes emparejados por bloque, Holm, círculos | `resultados_estadistica.txt` |
+| 4 | `etapa3_estadistica.py` | Modelo factorial por tarea con efecto de sesión (análisis previo, se conserva como referencia), contrastes emparejados por bloque (C − A, D − B), Holm, círculos | `resultados_estadistica.txt` |
 | 5 | `etapa4_robustez.py` | Término FF × carga, pruebas de aleatorización dentro de bloque (20 000) y de cambio de signo exactas, corridas bajo un cuadro de video | `robustez.txt` |
-| 6 | `etapa5_bloques_censura.py` | Modelo con efecto fijo por bloque, pruebas de aleatorización dentro de bloque con Holm (Tabla 2), corridas en el piso de un cuadro y pruebas sobre rangos | `bloques_censura.txt`, `.json` |
+| 6 | `etapa5_bloques_censura.py` | Análisis principal del artículo (Tabla 2): modelo con efecto fijo por bloque (8 por tarea) y FF × IMU × carga, pruebas de aleatorización dentro de bloque con Holm, corridas en el piso de un cuadro y pruebas sobre rangos | `bloques_censura.txt`, `.json` |
 | 7–13 | `figuras/fig0.py` … `fig6.py` | Figuras del artículo (fig0 = Fig. 1, fig1 … fig6 = Fig. 2 … 7) | `figures/` |
 
 `figuras/resumen_grafico.py` genera el resumen gráfico (`figures/resumen_grafico.png`, 2656 × 1062 px) a partir de

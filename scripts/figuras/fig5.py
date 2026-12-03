@@ -21,14 +21,14 @@ for f in sorted(glob.glob(os.path.join(CACHE,"corridas","*.pkl"))):
         P=np.column_stack([r["xv"][s]-150,r["yv"][s]-250]); ax.plot(tv[s],P@u,color=COL[e],lw=1.1)
 ax.axhspan(-1,1,color="#f0f0f0",zorder=0); ax.axhline(0,color=INK,lw=0.6)
 ax.axvline(0,color=MUTED,lw=0.6,ls=(0,(2,2))); ax.set_xlim(-0.35,1.6); ax.set_ylim(-6,4); ax.set_xlabel("Time from the planned arrival (s)"); ax.set_ylabel("Error along the path (mm)")
-ax.text(1.55,1.15,"±1 mm",ha="right",fontsize=7,color=MUTED); ax.set_title("Third arrival at (150, 250), block 15 (0 g)",loc="left"); panel(ax,"a")
+ax.text(1.55,1.15,"±1 mm",ha="right",fontsize=7,color=MUTED); None; panel(ax,"a")
 def dots(ax,met,ylab,titulo,log=False):
     for k,e in enumerate("ABCD"):
         for j,c in enumerate(("sin","con")):
             v=tr[(tr.est==e)&(tr.carga==c)][met].values.clip(1/60); x=k+(j-0.5)*0.36; jit=np.linspace(-0.06,0.06,len(v))
             ax.scatter(x+jit,v,s=12,marker=MK[e],facecolor=COL[e] if c=="con" else "white",edgecolor=COL[e],linewidth=0.9,zorder=3)
             m=np.exp(np.log(v).mean()) if log else v.mean(); ax.plot([x-0.13,x+0.13],[m,m],color=INK,lw=1.1,zorder=4)
-    ax.set_xticks(range(4)); ax.set_xticklabels(list("ABCD")); ax.set_ylabel(ylab); ax.set_title(titulo,loc="left")
+    ax.set_xticks(range(4)); ax.set_xticklabels(list("ABCD")); ax.set_ylabel(ylab); None
     if log: ax.set_yscale("log"); logticks(ax,[0.02,0.05,0.1,0.2,0.5,1])
     ax.grid(axis="y"); ax.set_axisbelow(True)
 ax=fig.add_subplot(gs[1]); dots(ax,"sobrepaso","Overshoot (mm)","Overshoot after the stop"); ax.set_ylim(0,None); panel(ax,"b")
