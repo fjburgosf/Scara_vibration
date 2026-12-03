@@ -178,8 +178,7 @@ folder onto the file).
 
 ## Stated limitations
 
-No accelerometer ablation on the robot; the LQR variant of the firmware (`lqr_tabla.h`) was not tested on the robot;
-101 g payload (below 150–250 g); the correction reaches the ±1° clip 18–30 % of the time in C and D; the S6 camera
+No accelerometer ablation on the robot; 101 g payload (below 150–250 g); the correction reaches the ±1° clip 18–30 % of the time in C and D; the S6 camera
 pose was fitted at rest positions (absolute static error only with S7); IMU logging at ≈ 85 Hz in C and D due to
 gaps in the log; a single delay τ for both joints; no sensitivity analysis of τ, α and the clip.
 
