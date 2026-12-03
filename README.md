@@ -102,9 +102,11 @@ Source of the statistics reported in the article:
   reference and are not the model reported in Table 2.
 
 `figuras/resumen_grafico.py` generates the graphical abstract (`figures/resumen_grafico.png`, 2656 × 1062 px) from
-`results/metricas_corrida.csv` and the photo `figures/foto_montaje.jpg`. The position of the IMU, which is in a pocket on
-the underside of the right distal link, is marked with the coordinates in `figures/foto_montaje.json`;
-`figures/foto_imu.jpg` is the close-up of the mounting used in the inset of Fig. 2a.
+`results/metricas_corrida.csv` and the photo `figures/foto_montaje.jpg`, with the IMU position in
+`figures/foto_montaje.json`. Fig. 2 uses three photos of the setup: `figures/foto_robot.jpg` (full robot, Fig. 2a),
+`figures/foto_cenital.jpg` (top view, Fig. 2b, with the IMU position in `figures/foto_cenital.json`) and
+`figures/foto_imu.jpg` (close-up of the IMU, which is bonded in a pocket on the underside of the right distal link,
+used in the inset of Fig. 2b).
 
 `orden_doe.py` and `orden_s8.py` generate the randomized run order (already included in `data/raw`).
 
