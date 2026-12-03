@@ -13,6 +13,18 @@ exclusion log, the ESP32-S3 firmware and the acquisition app used in the experim
 The repository is self-contained: the robot model and the video reconstruction are in `scripts/lib/`. The code, the
 acquisition app and the raw file names are in Spanish, as they were used during the experiments.
 
+## Authors
+
+| Author | ORCID | Contribution |
+|---|---|---|
+| Luna Valentina Niebles Gil | [0009-0004-1444-9391](https://orcid.org/0009-0004-1444-9391) | Investigation, data curation, software, validation, visualization, writing – review and editing |
+| Isaias Lazaro Charry | [0009-0001-7500-0123](https://orcid.org/0009-0001-7500-0123) | Investigation, data curation, software, validation, visualization, writing – review and editing |
+| Roiman Armando Cardenas Rosado | [0009-0009-8191-646X](https://orcid.org/0009-0009-8191-646X) | Resources (mechanical design, manufacturing and assembly of the robot), investigation, validation, writing – review and editing |
+| Francisco Javier Burgos Flórez (corresponding author, fjburgosf@unal.edu.co) | [0000-0002-5381-1398](https://orcid.org/0000-0002-5381-1398) | Conceptualization, methodology, formal analysis, resources, supervision, project administration, writing – original draft, writing – review and editing |
+
+Escuela de Pregrado, Dirección Académica, Vicerrectoría de Sede, Universidad Nacional de Colombia, Sede La Paz, La Paz,
+Cesar, Colombia.
+
 ## What was tested
 
 A 7-state EKF (angles, rates, two disturbance torques and gyroscope bias) with the BNO055 in the right distal link,
