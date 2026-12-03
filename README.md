@@ -134,5 +134,6 @@ huecos del registro; un solo retardo τ para ambas articulaciones; sin análisis
 
 ## Uso de IA
 
-Claude (Anthropic) ayudó con el firmware, los scripts de análisis, las figuras y la redacción. Los autores hicieron
-todos los ensayos y revisaron los resultados contra los datos crudos.
+Claude Code (Claude Opus 5.5, Anthropic) was used to support English spelling, grammar and style review, and to
+review code for data analysis and plotting. The authors designed and ran all experiments and checked all code and
+results against the raw data. The authors take full responsibility for all content published in the manuscript.
