@@ -1,0 +1,56 @@
+
+================ Cuadrado n=32, bloques=8, permutaciones=20000 (semilla 20261204)
+-- (a)+(c) modelo factorial: efecto [IC95] p_t | p_aleatorizacion
+cont_rms   FF -3.400 [-3.740, -3.061] p=2.2e-16|5e-05 | IMU -1.048 [-1.388, -0.709] p=1.6e-06|0.00025 | carga +0.469 [+0.130, +0.809] p=0.0089|nan | FFxIMU +0.538 [+0.199, +0.878] p=0.0033|0.013 | FFxcarga -0.699 [-1.039, -0.360] p=0.00029|0.0025 | IMUxcarga -0.208 [-0.548, +0.131] p=0.22|0.26 | FFxIMUxcarga -0.042 [-0.381, +0.298] p=0.8|0.82
+sobrepaso  FF -5.092 [-5.779, -4.405] p=1.4e-13|5e-05 | IMU -0.237 [-0.924, +0.450] p=0.48|0.52 | carga +0.440 [-0.247, +1.127] p=0.2|nan | FFxIMU -0.758 [-1.445, -0.071] p=0.032|0.058 | FFxcarga -0.348 [-1.035, +0.339] p=0.31|0.35 | IMUxcarga -0.416 [-1.103, +0.271] p=0.22|0.27 | FFxIMUxcarga +0.211 [-0.476, +0.898] p=0.53|0.57
+ts1        FF x0.33 [x0.30, x0.37] p=3.2e-16|5e-05 | IMU x0.40 [x0.36, x0.45] p=2.5e-14|5e-05 | carga x1.06 [x0.95, x1.19] p=0.3|nan | FFxIMU x1.13 [x1.01, x1.26] p=0.035|0.066 | FFxcarga x0.95 [x0.85, x1.06] p=0.34|0.4 | IMUxcarga x0.88 [x0.78, x0.98] p=0.023|0.046 | FFxIMUxcarga x0.98 [x0.87, x1.09] p=0.67|0.71
+ts05       FF x0.50 [x0.43, x0.59] p=3e-09|5e-05 | IMU x0.51 [x0.43, x0.59] p=3.7e-09|5e-05 | carga x1.04 [x0.89, x1.21] p=0.61|nan | FFxIMU x1.17 [x1.00, x1.36] p=0.047|0.08 | FFxcarga x0.97 [x0.83, x1.13] p=0.67|0.69 | IMUxcarga x0.83 [x0.71, x0.97] p=0.02|0.039 | FFxIMUxcarga x0.94 [x0.81, x1.09] p=0.41|0.46
+est_error  FF -0.229 [-0.381, -0.076] p=0.005|0.0049 | IMU -0.168 [-0.320, -0.015] p=0.033|0.037 | carga +0.035 [-0.118, +0.187] p=0.64|nan | FFxIMU -0.073 [-0.226, +0.079] p=0.33|0.37 | FFxcarga -0.072 [-0.225, +0.080] p=0.34|0.36 | IMUxcarga -0.027 [-0.179, +0.126] p=0.72|0.73 | FFxIMUxcarga +0.014 [-0.139, +0.166] p=0.85|0.86
+vib24      FF -0.761 [-0.964, -0.557] p=7.6e-08|0.00015 | IMU -0.033 [-0.236, +0.171] p=0.74|0.76 | carga -0.211 [-0.414, -0.007] p=0.043|nan | FFxIMU +0.342 [+0.139, +0.546] p=0.002|0.01 | FFxcarga -0.541 [-0.745, -0.338] p=1.3e-05|0.00085 | IMUxcarga -0.118 [-0.321, +0.086] p=0.24|0.28 | FFxIMUxcarga +0.133 [-0.071, +0.336] p=0.19|0.23
+-- Holm sobre p de aleatorizacion (FF): cont_rms p=5e-05 -> sig, sobrepaso p=5e-05 -> sig, ts1 p=5e-05 -> sig, est_error p=0.0049 -> sig
+-- Holm sobre p de aleatorizacion (IMU): ts1 p=5e-05 -> sig, cont_rms p=0.00025 -> sig, est_error p=0.037 -> ns, sobrepaso p=0.52 -> ns
+-- (b) contrastes por bloque: media [IC95 t] p_t | p_exacta(cambio de signo, 256)
+cont_rms   C-A -1.587 [-1.854,-1.319] p=2.2e-06|0.00781 | B-A -3.939 [-4.743,-3.135] p=8e-06|0.00781 | D-B -0.510 [-0.795,-0.225] p=0.0039|0.0156 | D-C -2.862 [-3.641,-2.083] p=5.4e-05|0.00781
+sobrepaso  C-A +0.521 [-0.944,+1.985] p=0.43|0.445 | B-A -4.334 [-4.915,-3.753] p=4.6e-07|0.00781 | D-B -0.995 [-1.292,-0.698] p=9.7e-05|0.00781 | D-C -5.850 [-7.220,-4.480] p=2e-05|0.00781
+ts1        C/A x0.36 [0.30,0.42] p=1.3e-06|0.00781 | B/A x0.29 [0.27,0.32] p=3.2e-09|0.00781 | D/B x0.46 [0.36,0.58] p=0.0001|0.00781 | D/C x0.37 [0.28,0.49] p=7.3e-05|0.00781
+ts05       C/A x0.43 [0.37,0.51] p=5.8e-06|0.00781 | B/A x0.43 [0.37,0.50] p=3.1e-06|0.00781 | D/B x0.59 [0.42,0.84] p=0.0096|0.00781 | D/C x0.59 [0.42,0.82] p=0.0069|0.00781
+est_error  C-A -0.094 [-0.295,+0.106] p=0.3|0.344 | B-A -0.156 [-0.374,+0.062] p=0.14|0.133 | D-B -0.241 [-0.416,-0.066] p=0.014|0.0156 | D-C -0.302 [-0.580,-0.024] p=0.037|0.0156
+vib24      C-A -0.375 [-0.751,+0.001] p=0.05|0.0547 | B-A -1.103 [-1.764,-0.443] p=0.0055|0.0156 | D-B +0.310 [-0.028,+0.648] p=0.067|0.0703 | D-C -0.418 [-0.929,+0.093] p=0.094|0.102
+-- medias por estrategia y carga (geometricas en tiempos):
+cont_rms   A/sin 5.635  A/con 6.970  B/sin 2.354  B/con 2.374  C/sin 4.215  C/con 5.217  D/sin 2.094  D/con 1.614
+sobrepaso  A/sin 5.911  A/con 7.325  B/sin 2.135  B/con 2.432  C/sin 7.058  C/con 7.219  D/sin 1.345  D/con 1.232
+ts1        A/sin 0.824  A/con 1.027  B/sin 0.248  B/con 0.292  C/sin 0.329  C/con 0.329  D/sin 0.132  D/con 0.114
+ts05       A/sin 0.953  A/con 1.156  B/sin 0.398  B/con 0.512  C/sin 0.467  C/con 0.443  D/sin 0.302  D/con 0.237
+est_error  A/sin 0.813  A/con 0.960  B/sin 0.743  B/con 0.719  C/sin 0.759  C/con 0.825  D/sin 0.515  D/con 0.465
+vib24      A/sin 7.059  A/con 7.640  B/sin 6.629  B/con 5.863  C/sin 6.934  C/con 7.014  D/sin 6.924  D/con 6.187
+
+================ Transferencia n=32, bloques=8, permutaciones=20000 (semilla 20261204)
+-- (a)+(c) modelo factorial: efecto [IC95] p_t | p_aleatorizacion
+sobrepaso  FF -2.320 [-2.416, -2.224] p=5.7e-25|5e-05 | IMU +0.290 [+0.194, +0.386] p=2.2e-06|0.0003 | carga -0.010 [-0.106, +0.086] p=0.83|nan | FFxIMU -0.062 [-0.158, +0.034] p=0.2|0.25 | FFxcarga -0.068 [-0.164, +0.028] p=0.16|0.21 | IMUxcarga -0.146 [-0.242, -0.050] p=0.0044|0.014 | FFxIMUxcarga -0.214 [-0.310, -0.118] p=0.00012|0.0014
+ts1        FF x0.07 [x0.07, x0.08] p=4.4e-26|5e-05 | IMU x0.67 [x0.61, x0.73] p=1.1e-08|5e-05 | carga x1.19 [x1.08, x1.31] p=0.00097|nan | FFxIMU x1.18 [x1.07, x1.30] p=0.0021|0.009 | FFxcarga x1.07 [x0.97, x1.18] p=0.17|0.22 | IMUxcarga x0.67 [x0.61, x0.74] p=1.7e-08|0.0001 | FFxIMUxcarga x0.67 [x0.61, x0.73] p=1.1e-08|5e-05
+ts05       FF x0.28 [x0.24, x0.33] p=1.8e-14|5e-05 | IMU x1.20 [x1.03, x1.40] p=0.022|0.042 | carga x1.24 [x1.06, x1.44] p=0.0094|nan | FFxIMU x2.13 [x1.82, x2.48] p=6.6e-10|5e-05 | FFxcarga x1.13 [x0.97, x1.32] p=0.11|0.16 | IMUxcarga x0.78 [x0.67, x0.91] p=0.0027|0.009 | FFxIMUxcarga x0.80 [x0.68, x0.93] p=0.0058|0.016
+est_error  FF +0.327 [+0.213, +0.440] p=4.5e-06|5e-05 | IMU -0.025 [-0.139, +0.088] p=0.65|0.67 | carga -0.017 [-0.131, +0.097] p=0.76|nan | FFxIMU -0.004 [-0.118, +0.110] p=0.94|0.95 | FFxcarga -0.003 [-0.116, +0.111] p=0.96|0.96 | IMUxcarga +0.088 [-0.026, +0.202] p=0.12|0.16 | FFxIMUxcarga +0.099 [-0.015, +0.212] p=0.086|0.11
+RP         FF +0.093 [-0.018, +0.205] p=0.097|0.08 | IMU +0.053 [-0.059, +0.165] p=0.34|0.31 | carga -0.008 [-0.120, +0.103] p=0.88|nan | FFxIMU -0.009 [-0.121, +0.102] p=0.86|0.86 | FFxcarga -0.031 [-0.143, +0.080] p=0.57|0.55 | IMUxcarga -0.040 [-0.152, +0.072] p=0.47|0.45 | FFxIMUxcarga -0.031 [-0.142, +0.081] p=0.58|0.56
+vib24      FF -1.583 [-1.623, -1.543] p=7.5e-30|5e-05 | IMU -0.182 [-0.222, -0.142] p=2.5e-09|0.0001 | carga -0.358 [-0.398, -0.318] p=2.6e-15|nan | FFxIMU +0.044 [+0.004, +0.084] p=0.034|0.063 | FFxcarga +0.049 [+0.009, +0.089] p=0.019|0.041 | IMUxcarga +0.038 [-0.002, +0.078] p=0.06|0.1 | FFxIMUxcarga -0.112 [-0.152, -0.072] p=6.8e-06|0.00055
+-- Holm sobre p de aleatorizacion (FF): sobrepaso p=5e-05 -> sig, ts1 p=5e-05 -> sig, est_error p=5e-05 -> sig, RP p=0.08 -> ns
+-- Holm sobre p de aleatorizacion (IMU): ts1 p=5e-05 -> sig, sobrepaso p=0.0003 -> sig, RP p=0.31 -> ns, est_error p=0.67 -> ns
+-- (b) contrastes por bloque: media [IC95 t] p_t | p_exacta(cambio de signo, 256)
+sobrepaso  C-A +0.352 [+0.273,+0.430] p=1.5e-05|0.00781 | B-A -2.258 [-2.422,-2.095] p=6.5e-09|0.00781 | D-B +0.228 [-0.106,+0.563] p=0.15|0.148 | D-C -2.382 [-2.667,-2.096] p=2.1e-07|0.00781
+ts1        C/A x0.57 [0.55,0.58] p=3.1e-10|0.00781 | B/A x0.06 [0.04,0.10] p=1.4e-06|0.00781 | D/B x0.78 [0.37,1.65] p=0.46|0.445 | D/C x0.09 [0.06,0.12] p=5.7e-07|0.00781
+ts05       C/A x0.57 [0.54,0.59] p=1.2e-08|0.00781 | B/A x0.13 [0.09,0.21] p=1.2e-05|0.00781 | D/B x2.56 [1.53,4.26] p=0.0034|0.00781 | D/C x0.60 [0.51,0.70] p=0.00013|0.00781
+est_error  C-A -0.021 [-0.184,+0.142] p=0.77|0.75 | B-A +0.331 [+0.043,+0.619] p=0.03|0.0156 | D-B -0.029 [-0.232,+0.173] p=0.74|0.75 | D-C +0.323 [+0.217,+0.429] p=0.00018|0.00781
+RP         C-A +0.063 [+0.001,+0.124] p=0.048|0.0547 | B-A +0.103 [-0.122,+0.328] p=0.32|0.43 | D-B +0.044 [-0.154,+0.241] p=0.62|0.617 | D-C +0.084 [-0.034,+0.202] p=0.14|0.148
+vib24      C-A -0.226 [-0.382,-0.069] p=0.011|0.0156 | B-A -1.626 [-1.778,-1.475] p=3.7e-08|0.00781 | D-B -0.138 [-0.223,-0.053] p=0.0062|0.0156 | D-C -1.539 [-1.624,-1.454] p=1e-09|0.00781
+-- medias por estrategia y carga (geometricas en tiempos):
+sobrepaso  A/sin 3.055  A/con 3.044  B/sin 0.650  B/con 0.933  C/sin 3.338  C/con 3.464  D/sin 1.239  D/con 0.800
+ts1        A/sin 0.429  A/con 0.475  B/sin 0.017  B/con 0.047  C/sin 0.241  C/con 0.272  D/sin 0.029  D/con 0.017
+ts05       A/sin 0.613  A/con 0.686  B/sin 0.057  B/con 0.129  C/sin 0.355  C/con 0.379  D/sin 0.236  D/con 0.204
+est_error  A/sin 0.519  A/con 0.515  B/sin 0.950  B/con 0.744  C/sin 0.508  C/con 0.483  D/sin 0.735  D/con 0.902
+RP         A/sin 0.285  A/con 0.317  B/sin 0.388  B/con 0.419  C/sin 0.357  C/con 0.370  D/sin 0.502  D/con 0.392
+vib24      A/sin 3.862  A/con 3.305  B/sin 2.075  B/con 1.839  C/sin 3.486  C/con 3.230  D/sin 2.011  D/con 1.627
+
+Notas: con 8 bloques el p exacto minimo del cambio de signo es 2/256 = 0.0078. El efecto principal de la carga no tiene p de aleatorizacion (nan): la carga es constante dentro del bloque.
+corridas bajo 1 cuadro, Cuadrado ts1: {}
+corridas bajo 1 cuadro, Cuadrado ts05: {}
+corridas bajo 1 cuadro, Transferencia ts1: {'B/sin': 4, 'D/con': 4}
+corridas bajo 1 cuadro, Transferencia ts05: {}

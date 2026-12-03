@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.mp4
+*.mov
+results/cache/
+build/
+dist/
+# documentos privados o del manuscrito: no van en este repositorio
+private/
+firmas/
+*.docx
