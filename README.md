@@ -57,6 +57,14 @@ Front view of the robot in motion:
 
 <!-- VIDEO 1: drag videos/robot_demo_front.mp4 onto this line in the GitHub editor -->
 
+
+https://github.com/user-attachments/assets/30dfa3cc-8510-4114-a78d-14513ccde621
+
+
+
+https://github.com/user-attachments/assets/07fc9bab-7651-4773-9f83-b77e46ab2c00
+
+
 Top view of the robot in motion, with the 20 mm marker on the end-effector:
 
 <!-- VIDEO 2: drag videos/robot_top_view.mp4 onto this line in the GitHub editor -->
