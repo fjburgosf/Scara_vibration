@@ -74,7 +74,7 @@ al autor de correspondencia; `data/raw/marcador/` tiene todo lo que el análisis
 python -m venv .venv
 .venv\Scripts\activate          # Windows  (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
-python scripts/run_all.py       # unos 3 min. Para retomar: python scripts/run_all.py --desde 4
+python scripts/run_all.py       # unos 3 min. Después de una corrida completa se puede retomar con --desde N
 ```
 
 Todas las rutas son relativas a la raíz del repositorio (`scripts/rutas.py`). Con las versiones de
