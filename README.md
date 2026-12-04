@@ -17,7 +17,7 @@ acquisition app and the raw file names are in Spanish, as they were used during 
 
 | Author | ORCID | GitHub |
 |---|---|---|
-| Luna Valentina Niebles Gil | [0009-0004-1444-9391](https://orcid.org/0009-0004-1444-9391) | |
+| Luna Valentina Niebles Gil | [0009-0004-1444-9391](https://orcid.org/0009-0004-1444-9391) | [@lniebles13](https://github.com/lniebles13) |
 | Isaias Lazaro Charry | [0009-0001-7500-0123](https://orcid.org/0009-0001-7500-0123) | |
 | Roiman Armando Cardenas Rosado | [0009-0009-8191-646X](https://orcid.org/0009-0009-8191-646X) | |
 | Francisco Javier Burgos Flórez (corresponding author, fjburgosf@unal.edu.co) | [0000-0002-5381-1398](https://orcid.org/0000-0002-5381-1398) | [@fjburgosf](https://github.com/fjburgosf) |
